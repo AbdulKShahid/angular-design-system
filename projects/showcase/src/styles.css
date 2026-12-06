@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+app-root {
+  display: block;
+  min-height: 100dvh;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+main {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+section {
+  max-width: 32rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-control-surface);
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-md);
+}
+
+.status {
+  margin: 0;
+}
+
+.status:empty {
+  margin-top: -1rem;
+}

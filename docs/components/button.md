@@ -6,8 +6,9 @@ A standalone Angular directive that styles a native button for actions and form 
 
 ## Public API
 
-- Primary and secondary variants. Primary is the default.
-- Defaults to `type="button"`. Set `type="submit"` explicitly to submit a form.
+- Selector `button[uiButton]`.
+- Input `variant: "primary" | "secondary"` defaults to `primary`.
+- Input `type: "button" | "submit" | "reset"` defaults to `button`. Set `type="submit"` to submit a form.
 - Use native button text, click events, and the `disabled` property.
 
 ## Accessibility
@@ -24,4 +25,4 @@ A standalone Angular directive that styles a native button for actions and form 
 
 ## Examples
 
-Planned for the showcase.
+See the [reactive form example](../../projects/showcase/src/app/app.html).

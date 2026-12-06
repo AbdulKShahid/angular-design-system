@@ -6,8 +6,9 @@ A standalone Angular component for entering one line of text in a reactive form.
 
 ## Public API
 
-- Required visible label.
-- Optional hint and validation message.
+- Selector `ui-text-field`.
+- Required inputs `inputId: string` and `label: string`. Use a unique input ID on the page.
+- Optional inputs `hint: string` and `error: string`, both empty by default.
 - Value, touched state, and disabled state integrate with Angular reactive forms. The consumer form owns validation rules and when to show feedback.
 
 ## Accessibility
@@ -25,4 +26,4 @@ A standalone Angular component for entering one line of text in a reactive form.
 
 ## Examples
 
-Planned for the showcase.
+See the [reactive form example](../../projects/showcase/src/app/app.html).

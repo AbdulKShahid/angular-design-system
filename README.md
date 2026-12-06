@@ -4,11 +4,22 @@ An original Angular 21 component library for building accessible interfaces. It 
 
 ## Project status
 
-The workspace is in planning. The first release is a public npm package with a Blue theme with Light and Dark modes, a text field for Angular reactive forms, and a button. Installation and usage instructions will accompany the first release.
+The Angular 21 workspace and showcase are available locally. The showcase demonstrates the text field and button in a reactive form with Blue Light and Dark modes. The npm package is in development.
 
 The customer directory is a separate consumer app. It will install the packaged library through the same public interface available to any Angular app.
 
-## Planned workspace
+## Run locally
+
+Use Node.js 24 and npm. If you use nvm, run `nvm use` first.
+
+```sh
+npm ci
+npm start
+```
+
+Open `http://localhost:4200` to see the showcase. Run `npm run build` for the production library and showcase builds, or `npm test` to check component behaviour and the showcase theme toggle.
+
+## Workspace
 
 - **UI library** contains the Angular components, public exports, and CSS tokens. The tokens can also be used independently of Angular.
 - **Showcase** provides small, runnable examples of the library’s public APIs and theme.

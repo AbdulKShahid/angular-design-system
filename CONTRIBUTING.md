@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node.js 24 and Angular CLI 21. See the [roadmap](docs/roadmap.md) for the current milestone and [AGENTS.md](AGENTS.md) for implementation conventions. Local build and test commands will be documented after workspace setup.
+Use Node.js 24 and Angular CLI 21. See the [roadmap](docs/roadmap.md) for the current milestone and [AGENTS.md](AGENTS.md) for implementation conventions. Use the [local commands](README.md#run-locally) to build the workspace, run the showcase, and test changes.
 
 ## Component changes
 

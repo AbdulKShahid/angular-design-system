@@ -1,0 +1,18 @@
+<label [for]="inputId()">{{ label() }}</label>
+<input
+  #control
+  type="text"
+  [id]="inputId()"
+  [value]="value()"
+  [disabled]="disabled()"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-invalid]="error() ? 'true' : null"
+  (input)="updateValue(control.value)"
+  (blur)="markTouched()"
+/>
+@if (hint()) {
+  <p [id]="inputId() + '-hint'">{{ hint() }}</p>
+}
+@if (error()) {
+  <p class="error" [id]="inputId() + '-error'">{{ error() }}</p>
+}
