@@ -1,6 +1,8 @@
 body {
   margin: 0;
-  font: 1rem/1.5 system-ui, sans-serif;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
 }
 
 app-root {
@@ -68,4 +70,45 @@ form {
 
 .status:empty {
   margin-top: -1rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-md);
+  margin-top: 1rem;
+}
+
+nav a {
+  color: var(--ui-primary);
+  text-underline-offset: 0.2em;
+}
+
+.reference {
+  max-width: none;
+}
+
+.reference pre {
+  padding: var(--ui-space-md);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.api-table {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  padding: var(--ui-space-sm);
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+  vertical-align: top;
 }

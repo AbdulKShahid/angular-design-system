@@ -12,11 +12,19 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "private": true,
   "exports": {
     "./theme.css": {
       "style": "./theme.css",
       "default": "./theme.css"
     }
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbdulKShahid/angular-design-system.git",
+    "directory": "projects/ui"
   }
 }

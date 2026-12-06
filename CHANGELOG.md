@@ -1,5 +1,8 @@
 # Changelog
 
-## Unreleased
+## Unreleased · 0.1.0
 
-Consumer-facing changes will be recorded here as they land. See the [roadmap](docs/roadmap.md) for planned work.
+- Text field for Angular reactive forms, with label, hint, validation feedback, and disabled state.
+- Native button directive with primary and secondary variants and explicit form submission.
+- Blue theme with Light and Dark modes and documented CSS custom properties.
+- Local showcase with a working form, examples, and component API references.

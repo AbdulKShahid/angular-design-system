@@ -4,8 +4,10 @@
   "scripts": {
     "start": "npm run build:ui && ng serve showcase",
     "build": "npm run build:ui && ng build showcase",
-    "build:ui": "ng build ui",
-    "test": "npm run build:ui && ng test ui --watch=false && ng test showcase --watch=false"
+    "build:ui": "ng build ui && node scripts/copy-release-files.mjs",
+    "test": "npm run build:ui && ng test ui --watch=false && ng test showcase --watch=false",
+    "test:e2e": "npm run build && playwright test",
+    "test:package": "npm run build:ui && node scripts/verify-package.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -22,6 +24,7 @@
     "@angular/build": "^21.2.32",
     "@angular/cli": "^21.2.32",
     "@angular/compiler-cli": "^21.2.0",
+    "@playwright/test": "1.65.2",
     "jsdom": "^28.0.0",
     "ng-packagr": "^21.2.0",
     "prettier": "^3.8.1",

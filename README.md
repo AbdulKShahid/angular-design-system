@@ -17,7 +17,9 @@ npm ci
 npm start
 ```
 
-Open `http://localhost:4200` to see the showcase. Run `npm run build` for the production library and showcase builds, or `npm test` to check component behaviour and the showcase theme toggle.
+Open `http://localhost:4200` to see the showcase. Run `npm run build` for the production library and showcase builds, or `npm test` to check component behaviour and the showcase theme toggle. The showcase includes a live form, usage snippets, and API tables.
+
+Run `npx playwright install chromium` once, then `npm run test:e2e` for Chromium keyboard, validation, and theme checks. Run `npm run test:package` to build the npm tarball and verify it in a temporary Angular consumer app.
 
 ## Workspace
 
@@ -32,3 +34,5 @@ See the [architecture](docs/architecture.md) for workspace boundaries and [AGENT
 See the [product context](docs/product-context.md) for users and release goals, and the [constitution](docs/constitution.md) for project principles.
 
 See the [contribution guide](CONTRIBUTING.md) for the component workflow and release checks, and the [changelog](CHANGELOG.md) for consumer-facing changes.
+
+The project is licensed under the [MIT License](LICENSE). See the [package README](projects/ui/README.md) for installation and theme setup.
