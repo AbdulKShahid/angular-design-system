@@ -8,6 +8,8 @@ The Angular 21 workspace and showcase are available locally. The showcase demons
 
 The customer directory is a separate consumer app. It installs the local tarball through the same public component and theme imports available to any Angular app.
 
+Try the [live showcase](https://abdulkshahid.github.io/angular-design-system/). GitHub Pages deploys the showcase from `main` after verification passes.
+
 ## Run locally
 
 Use Node.js 24 and npm. If you use nvm, run `nvm use` first.
