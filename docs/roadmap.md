@@ -6,16 +6,29 @@
 
 Use Angular 21 and Angular CLI 21 for the first release. Use Angular CDK 21 when a later component needs it. Use Node.js 24 for development and CI. Pin the resolved dependency versions with the workspace lockfile during setup. Verify the packed library in an Angular 21 consumer app.
 
-## First installable release
+## Local development before publication
 
-Component specs follow the [required template](components/_template.md). See [Text field](components/text-field.md) and [Button](components/button.md).
+The text field, button, and Blue Light/Dark theme are available as a local tarball. The library build, Chromium checks, and installation in a separate Angular workspace are verified in CI. Component specs follow the [required template](components/_template.md). See the [text field](components/text-field.md) and [button](components/button.md) specs.
 
-The first public release will be a scoped Angular npm package with a Blue theme with Light and Dark modes, a text field, and a button. The package name and selector prefix stay provisional during development.
+1. Use the packaged library in a separate Angular 21 customer directory with a small editing and filtering workflow.
+2. Build the checkbox and native select first. Follow with the text area, alert, and status badge.
+3. Add the radio group and switch, then the dialog. For each component, implement the spec, verify the interactions, add a showcase example, and install the updated tarball in the consumer app.
+4. Revisit npm publication once the components work together in a complete local workflow.
 
-1. Scaffold an Angular workspace with a library and showcase. Establish a small CSS token set and add a Light/Dark control to a runnable showcase example.
-2. Build a text field with Angular reactive forms integration, a label, optional hint text, and validation feedback. Build a native button with primary and secondary styles and support for actions and form submission. Both components support keyboard use and a disabled state.
-3. Document install, theme import and a working form example. Build the production library, run `npm pack`, and install the tarball in a fresh Angular project outside the workspace.
-4. Verify that the external app builds and both components work with a keyboard in the example form. Switch between Light and Dark and verify that both components update together, with readable text, visible focus, and distinguishable validation states. Add supported Angular versions, a license and a changelog before publishing a public `0.1.0` release.
+## Component roadmap
+
+| Component | Status | Build increment |
+| --- | --- | --- |
+| [Button](components/button.md) | Built | Foundation |
+| [Text field](components/text-field.md) | Built | Foundation |
+| [Checkbox](components/checkbox.md) | Spec ready | Form controls and feedback |
+| [Native select](components/native-select.md) | Spec ready | Form controls and feedback |
+| [Text area](components/text-area.md) | Spec ready | Form controls and feedback |
+| [Alert](components/alert.md) | Spec ready | Form controls and feedback |
+| [Status badge](components/status-badge.md) | Spec ready | Form controls and feedback |
+| [Radio group](components/radio-group.md) | Spec ready | Settings and modal interactions |
+| [Switch](components/switch.md) | Spec ready | Settings and modal interactions |
+| [Dialog](components/dialog.md) | Spec ready | Settings and modal interactions |
 
 ## Milestones
 
@@ -30,4 +43,4 @@ Develop the library in the design-system workspace with small showcase examples.
 | 5 · MCP | A local read-only server for searching the component catalogue and retrieving API docs and examples from the same reference files used by the showcase. | An existing coding agent can find both components and retrieve a compiling reactive forms example for the library version under test. |
 | 6 · Portfolio demo | An issue triage screen in a separate consumer project and a short case study. Give the same agent the same task in fresh sessions with and without the MCP reference access. | Record component reuse, API accuracy, whether the app builds, and whether the resulting form works by keyboard. Describe the setup so the comparison can be repeated. |
 
-Add Storybook after the initial component APIs are established. Add the read-only MCP server after the public API and examples have been verified in a separate consumer app. Both run separately from the published UI package. Additional components, including a searchable select, can follow the first release.
+Add Storybook after the initial component APIs are established. Add the read-only MCP server after the public API and examples have been verified in a separate consumer app. Both run separately from the published UI package. Consider a searchable select once the consumer workflow needs search across a longer option list.

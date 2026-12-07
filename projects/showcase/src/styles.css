@@ -1,25 +1,17 @@
 body {
   margin: 0;
   font:
-    1rem/1.5 system-ui,
+    1rem/1.55 system-ui,
     sans-serif;
 }
 
 app-root {
+  --showcase-rule: color-mix(in srgb, var(--ui-border) 28%, var(--ui-control-surface));
+  --showcase-panel: color-mix(in srgb, var(--ui-surface) 55%, var(--ui-control-surface));
   display: block;
   min-height: 100dvh;
-  background: var(--ui-surface);
+  background: var(--ui-control-surface);
   color: var(--ui-text);
-}
-
-main {
-  max-width: 64rem;
-  margin-inline: auto;
-  padding: clamp(1.25rem, 5vw, 4rem);
-}
-
-button {
-  font: inherit;
 }
 
 :focus-visible {
@@ -27,35 +19,82 @@ button {
   outline-offset: 3px;
 }
 
-header {
+.site-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--ui-border);
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--showcase-rule);
+}
+
+.wordmark {
+  color: var(--ui-text);
+  font-size: 1.125rem;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem);
+}
+
+.sidebar a {
+  color: var(--ui-text);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  color: var(--ui-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+main {
+  min-width: 0;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem) 4rem;
+  border-inline-start: 1px solid var(--showcase-rule);
 }
 
 h1,
 h2 {
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
 }
 
-section {
-  max-width: 32rem;
-  margin-top: 2rem;
-  padding: 1.25rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius);
-  background: var(--ui-control-surface);
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+}
+
+section p:not(.status) {
+  color: var(--ui-muted);
 }
 
 form {
   display: grid;
   gap: 1rem;
-  margin-top: 1rem;
+  max-width: 27rem;
+  margin-top: 1.5rem;
 }
 
 .actions {
@@ -72,26 +111,37 @@ form {
   margin-top: -1rem;
 }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ui-space-md);
-  margin-top: 1rem;
-}
-
-nav a {
-  color: var(--ui-primary);
-  text-underline-offset: 0.2em;
-}
-
 .reference {
-  max-width: none;
+  margin-top: 2.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--showcase-rule);
 }
 
-.reference pre {
-  padding: var(--ui-space-md);
+.reference h2,
+.overview h1 {
+  scroll-margin-top: 1rem;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  margin: 1.25rem 0;
+  border: 1px solid var(--showcase-rule);
   border-radius: var(--ui-radius);
-  background: var(--ui-surface);
+}
+
+.preview {
+  display: grid;
+  align-content: center;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+pre {
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-inline-start: 1px solid var(--showcase-rule);
+  background: var(--showcase-panel);
+  font-size: 0.825rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -103,12 +153,48 @@ nav a {
 table {
   border-collapse: collapse;
   width: 100%;
+  font-size: 0.875rem;
 }
 
 th,
 td {
-  padding: var(--ui-space-sm);
-  border-bottom: 1px solid var(--ui-border);
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--showcase-rule);
   text-align: left;
   vertical-align: top;
+}
+
+thead {
+  background: var(--showcase-panel);
+}
+
+@media (max-width: 48rem) {
+  .example {
+    grid-template-columns: 1fr;
+  }
+
+  pre {
+    border-inline-start: 0;
+    border-top: 1px solid var(--showcase-rule);
+  }
+}
+
+@media (max-width: 38rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--showcase-rule);
+  }
+
+  main {
+    padding-top: 1.75rem;
+    border-inline-start: 0;
+  }
 }

@@ -47,3 +47,12 @@ test('shows component examples and API references', async ({ page }) => {
   await expect(page.getByRole('row', { name: /inputId/ })).toBeVisible();
   await expect(page.getByRole('row', { name: /variant/ })).toBeVisible();
 });
+
+test('keeps reference navigation and API tables usable on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Button API' }).click();
+  await expect(page.getByRole('heading', { name: 'Button API' })).toBeInViewport();
+  await expect(page.getByRole('region', { name: 'Button inputs and events' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});

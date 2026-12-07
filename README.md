@@ -4,9 +4,9 @@ An original Angular 21 component library for building accessible interfaces. It 
 
 ## Project status
 
-The Angular 21 workspace and showcase are available locally. The showcase demonstrates the text field and button in a reactive form with Blue Light and Dark modes. The npm package is in development.
+The Angular 21 workspace and showcase are available locally. The showcase demonstrates the text field and button in a reactive form with Blue Light and Dark modes. The package is used locally while the component library grows. npm publication is deferred.
 
-The customer directory is a separate consumer app. It will install the packaged library through the same public interface available to any Angular app.
+The customer directory is a separate consumer app. It installs the local tarball through the same public component and theme imports available to any Angular app.
 
 ## Run locally
 
